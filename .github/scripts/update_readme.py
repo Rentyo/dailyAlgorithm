@@ -6,7 +6,7 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 # ==========================================
-# 본인 백준(solved.ac) 아이디와 테마를 입력하세요 (큰따옴표 유지)
+# 백준(solved.ac) 아이디가 다르면 큰따옴표 안의 값만 수정하세요
 SOLVED_AC_HANDLE = "olevelo"
 MAZANDI_THEME = "warm"  # "warm", "cold", "dark" 중 선택
 # ==========================================
