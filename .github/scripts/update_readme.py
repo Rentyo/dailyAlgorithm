@@ -7,8 +7,8 @@ from zoneinfo import ZoneInfo
 
 # ==========================================
 # 본인 백준(solved.ac) 아이디와 테마를 입력하세요
-SOLVED_AC_HANDLE = "olevelo"
-MAZANDI_THEME = "dark"  # "warm", "cold", "dark" 중 선택
+SOLVED_AC_HANDLE = "본인_백준_아이디"
+MAZANDI_THEME = "warm"  # "warm", "cold", "dark" 중 선택
 # ==========================================
 
 KST = ZoneInfo("Asia/Seoul")
@@ -126,4 +126,39 @@ def update_tier_readme(problem: dict, today: str) -> None:
 
 def render_root_readme(last_solved_date: str) -> None:
     """루트 README.md에 마지막으로 푼 날짜와 mazandi 프로필 카드 렌더링"""
-    mazandi_url =
+    mazandi_url = (
+        f"http://mazandi.herokuapp.com/api?handle={SOLVED_AC_HANDLE}&theme={MAZANDI_THEME}"
+    )
+    solved_ac_profile = f"https://solved.ac/{SOLVED_AC_HANDLE}"
+
+    content = (
+        "# dailyAlgorithm\n\n"
+        f"- **마지막으로 푼 날짜:** `{last_solved_date}`\n\n"
+        f"[![mazandi profile]({mazandi_url})]({solved_ac_profile})\n"
+    )
+
+    with open(ROOT_README, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def main() -> None:
+    today = get_today_kst()
+    event_name = os.getenv("GITHUB_EVENT_NAME", "push")
+
+    problems = parse_latest_commit_problems()
+
+    # 수동 실행 시 기존에 이미 올라가 있던 문제도 난이도별 테이블에 반영
+    if not problems and event_name == "workflow_dispatch":
+        problems = scan_all_existing_problems()
+
+    if not problems and event_name != "workflow_dispatch":
+        return
+
+    for problem in problems:
+        update_tier_readme(problem, today)
+
+    render_root_readme(today)
+
+
+if __name__ == "__main__":
+    main()
