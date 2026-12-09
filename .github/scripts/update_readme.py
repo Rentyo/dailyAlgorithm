@@ -6,7 +6,7 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 # ==========================================
-# 본인 백준(solved.ac) 아이디와 테마를 입력하세요
+# 본인 백준(solved.ac) 아이디와 테마를 입력하세요 (큰따옴표 유지)
 SOLVED_AC_HANDLE = "olevelo"
 MAZANDI_THEME = "warm"  # "warm", "cold", "dark" 중 선택
 # ==========================================
@@ -39,7 +39,6 @@ def parse_latest_commit_problems() -> list[dict]:
     lines = raw.splitlines()
     commit_subject = lines[0]
 
-    # 커밋 메시지 앞부분의 세부 난이도 추출 (예: [Bronze IV] -> Bronze IV)
     tier_match = re.match(r"^\[([^\]]+)\]", commit_subject)
     exact_tier = tier_match.group(1) if tier_match else None
 
@@ -93,11 +92,7 @@ def update_tier_readme(problem: dict, today: str) -> None:
     os.makedirs(tier_dir, exist_ok=True)
     readme_path = os.path.join(tier_dir, "README.md")
 
-    header = (
-        f"# 백준 - {problem['folder_tier']}\n\n"
-        "| 날짜 | 문제 번호 | 문제 이름 | 난이도 |\n"
-        "| :---: | :---: | :--- | :---: |\n"
-    )
+    header = f"# 백준 - {problem['folder_tier']}\n\n| 날짜 | 문제 번호 | 문제 이름 | 난이도 |\n| :---: | :---: | :--- | :---: |\n"
 
     if os.path.exists(readme_path):
         with open(readme_path, "r", encoding="utf-8") as f:
@@ -105,7 +100,6 @@ def update_tier_readme(problem: dict, today: str) -> None:
     else:
         content = header
 
-    # 이미 테이블에 등록된 문제 번호면 중복 추가 방지
     if re.search(rf"\|\s*\[?{re.escape(problem['prob_num'])}\]?(?:\(|\s*\|)", content):
         return
 
@@ -126,16 +120,9 @@ def update_tier_readme(problem: dict, today: str) -> None:
 
 def render_root_readme(last_solved_date: str) -> None:
     """루트 README.md에 마지막으로 푼 날짜와 mazandi 프로필 카드 렌더링"""
-    mazandi_url = (
-        f"http://mazandi.herokuapp.com/api?handle={SOLVED_AC_HANDLE}&theme={MAZANDI_THEME}"
-    )
+    mazandi_url = f"http://mazandi.herokuapp.com/api?handle={SOLVED_AC_HANDLE}&theme={MAZANDI_THEME}"
     solved_ac_profile = f"https://solved.ac/{SOLVED_AC_HANDLE}"
-
-    content = (
-        "# dailyAlgorithm\n\n"
-        f"- **마지막으로 푼 날짜:** `{last_solved_date}`\n\n"
-        f"[![mazandi profile]({mazandi_url})]({solved_ac_profile})\n"
-    )
+    content = f"# dailyAlgorithm\n\n- **마지막으로 푼 날짜:** `{last_solved_date}`\n\n[![mazandi profile]({mazandi_url})]({solved_ac_profile})\n"
 
     with open(ROOT_README, "w", encoding="utf-8") as f:
         f.write(content)
@@ -147,7 +134,6 @@ def main() -> None:
 
     problems = parse_latest_commit_problems()
 
-    # 수동 실행 시 기존에 이미 올라가 있던 문제도 난이도별 테이블에 반영
     if not problems and event_name == "workflow_dispatch":
         problems = scan_all_existing_problems()
 
