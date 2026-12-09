@@ -1,5 +1,3 @@
-import calendar
-import json
 import os
 import re
 import subprocess
@@ -7,13 +5,18 @@ from datetime import datetime
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
+# ==========================================
+# 본인 백준(solved.ac) 아이디와 테마를 입력하세요
+SOLVED_AC_HANDLE = "olevelo"
+MAZANDI_THEME = "dark"  # "warm", "cold", "dark" 중 선택
+# ==========================================
+
 KST = ZoneInfo("Asia/Seoul")
 ROOT_README = "README.md"
 BASE_DIR = "백준"
 
 
 def run_git(args: list[str]) -> str:
-    # 한글 폴더명이 깨지지 않도록 core.quotepath=false 적용
     result = subprocess.run(
         ["git", "-c", "core.quotepath=false", *args],
         capture_output=True,
@@ -121,87 +124,6 @@ def update_tier_readme(problem: dict, today: str) -> None:
         f.write(content)
 
 
-def load_solved_dates() -> set[str]:
-    """루트 README.md의 숨김 주석에서 기존 잔디 날짜 목록 로드"""
-    if not os.path.exists(ROOT_README):
-        return set()
-    with open(ROOT_README, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    m = re.search(r"<!--\s*SOLVED_DATES:\s*(\[.*?\])\s*-->", content)
-    if not m:
-        return set()
-    try:
-        return set(json.loads(m.group(1)))
-    except json.JSONDecodeError:
-        return set()
-
-
-def render_root_readme(solved_dates: set[str]) -> None:
-    """루트 README.md에 마지막 푼 날짜 및 연도/월별 잔디밭 렌더링"""
-    sorted_dates = sorted(solved_dates)
-    last_solved = sorted_dates[-1] if sorted_dates else "-"
-    years = sorted({int(d[:4]) for d in sorted_dates}, reverse=True)
-
-    lines = [
-        "# dailyAlgorithm",
-        "",
-        f"- **마지막으로 푼 날짜:** `{last_solved}`",
-        f"- **누적 잔디 일수:** `{len(sorted_dates)}일`",
-        "",
-    ]
-
-    for year in years:
-        lines.append(f"## 📅 {year}년")
-        lines.append("")
-        lines.append("| 월 | 잔디밭 (1일 ~ 말일) | 달성 |")
-        lines.append("| :---: | :--- | :---: |")
-
-        for month in range(1, 13):
-            days_in_month = calendar.monthrange(year, month)[1]
-            cells = []
-            solved_count = 0
-            for day in range(1, days_in_month + 1):
-                date_str = f"{year:04d}-{month:02d}-{day:02d}"
-                if date_str in solved_dates:
-                    cells.append("🟩")
-                    solved_count += 1
-                else:
-                    cells.append("⬜")
-            grass_bar = "".join(cells)
-            lines.append(f"| **{month}월** | {grass_bar} | {solved_count} / {days_in_month} |")
-
-        lines.append("")
-
-    # 상태 보존용 메타데이터 (GitHub 화면에는 보이지 않음)
-    lines.append(f"<!-- SOLVED_DATES: {json.dumps(sorted_dates)} -->")
-    lines.append("")
-
-    with open(ROOT_README, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-
-
-def main() -> None:
-    today = get_today_kst()
-    event_name = os.getenv("GITHUB_EVENT_NAME", "push")
-
-    problems = parse_latest_commit_problems()
-
-    # 수동 실행 시 기존에 이미 올라가 있던 문제(예: 2439번)도 테이블에 반영
-    if not problems and event_name == "workflow_dispatch":
-        problems = scan_all_existing_problems()
-
-    # 백준 문제 커밋이 아니고 수동 실행도 아니면 종료
-    if not problems and event_name != "workflow_dispatch":
-        return
-
-    for problem in problems:
-        update_tier_readme(problem, today)
-
-    solved_dates = load_solved_dates()
-    solved_dates.add(today)  # 오늘 날짜만 잔디에 추가
-    render_root_readme(solved_dates)
-
-
-if __name__ == "__main__":
-    main()
+def render_root_readme(last_solved_date: str) -> None:
+    """루트 README.md에 마지막으로 푼 날짜와 mazandi 프로필 카드 렌더링"""
+    mazandi_url =
