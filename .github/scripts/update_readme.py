@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 # ==========================================
 # 본인 백준(solved.ac) 아이디와 테마를 입력하세요
-SOLVED_AC_HANDLE = "본인_백준_아이디"
+SOLVED_AC_HANDLE = "olevelo"
 MAZANDI_THEME = "warm"  # "warm", "cold", "dark" 중 선택
 # ==========================================
 
