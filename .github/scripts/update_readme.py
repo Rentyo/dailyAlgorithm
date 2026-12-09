@@ -1,3 +1,5 @@
+import calendar
+import json
 import os
 import re
 import subprocess
@@ -5,14 +7,10 @@ from datetime import datetime
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-# ==========================================
-# 백준(solved.ac) 아이디가 다르면 큰따옴표 안의 값만 수정하세요
 SOLVED_AC_HANDLE = "olevelo"
-MAZANDI_THEME = "warm"  # "warm", "cold", "dark" 중 선택
-# ==========================================
-
 KST = ZoneInfo("Asia/Seoul")
 ROOT_README = "README.md"
+GRASS_SVG_PATH = ".github/assets/grass.svg"
 BASE_DIR = "백준"
 
 
@@ -118,11 +116,91 @@ def update_tier_readme(problem: dict, today: str) -> None:
         f.write(content)
 
 
-def render_root_readme(last_solved_date: str) -> None:
-    """루트 README.md에 마지막으로 푼 날짜와 mazandi 프로필 카드 렌더링"""
-    mazandi_url = f"http://mazandi.herokuapp.com/api?handle={SOLVED_AC_HANDLE}&theme={MAZANDI_THEME}"
+def load_solved_counts() -> dict[str, int]:
+    """루트 README.md의 숨김 주석에서 날짜별 풀이 수 로드"""
+    if not os.path.exists(ROOT_README):
+        return {}
+    with open(ROOT_README, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    m = re.search(r"<!--\s*SOLVED_COUNTS:\s*(\{.*?\})\s*-->", content)
+    if not m:
+        return {}
+    try:
+        data = json.loads(m.group(1))
+        return {str(k): int(v) for k, v in data.items()}
+    except (json.JSONDecodeError, ValueError):
+        return {}
+
+
+def get_cell_color(count: int) -> str:
+    if count <= 0:
+        return "#ebedf0"
+    if count == 1:
+        return "#9be9a8"
+    if count == 2:
+        return "#40c463"
+    return "#216e39"
+
+
+def render_grass_svg(solved_counts: dict[str, int], last_solved: str) -> None:
+    """연도 및 월별로 구분된 잔디밭 SVG 이미지 생성"""
+    os.makedirs(os.path.dirname(GRASS_SVG_PATH), exist_ok=True)
+    years = sorted({int(d[:4]) for d in solved_counts.keys()}, reverse=True)
+    if not years:
+        years = [int(last_solved[:4])]
+
+    width = 620
+    year_block_height = 260
+    height = 60 + len(years) * year_block_height + 12
+    total_days = len(solved_counts)
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="#ffffff" stroke="#e1e4e8" />',
+        f'  <text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#24292f">{SOLVED_AC_HANDLE}</text>',
+        f'  <text x="{width - 24}" y="34" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#57606a">마지막 풀이: {last_solved} · 누적 {total_days}일</text>',
+    ]
+
+    for idx, year in enumerate(years):
+        base_y = 60 + idx * year_block_height
+        svg.append(
+            f'  <text x="24" y="{base_y + 16}" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#24292f">{year}년</text>'
+        )
+
+        for month in range(1, 13):
+            row_y = base_y + 28 + (month - 1) * 18
+            svg.append(
+                f'  <text x="24" y="{row_y + 11}" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">{month}월</text>'
+            )
+            days_in_month = calendar.monthrange(year, month)[1]
+            for day in range(1, days_in_month + 1):
+                date_str = f"{year:04d}-{month:02d}-{day:02d}"
+                color = get_cell_color(solved_counts.get(date_str, 0))
+                cell_x = 62 + (day - 1) * 17
+                svg.append(
+                    f'  <rect x="{cell_x}" y="{row_y}" width="13" height="13" rx="3" fill="{color}"><title>{date_str}</title></rect>'
+                )
+
+    svg.append("</svg>")
+
+    with open(GRASS_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(svg) + "\n")
+
+
+def render_root_readme(solved_counts: dict[str, int], last_solved: str) -> None:
+    """루트 README.md에 마지막 푼 날짜, solved.ac 배지, 잔디 SVG 렌더링"""
+    badge_url = f"http://mazassumnida.wtf/api/v2/generate_badge?handle={SOLVED_AC_HANDLE}"
     solved_ac_profile = f"https://solved.ac/{SOLVED_AC_HANDLE}"
-    content = f"# dailyAlgorithm\n\n- **마지막으로 푼 날짜:** `{last_solved_date}`\n\n[![mazandi profile]({mazandi_url})]({solved_ac_profile})\n"
+    serialized = json.dumps(dict(sorted(solved_counts.items())))
+
+    content = (
+        "# dailyAlgorithm\n\n"
+        f"- **마지막으로 푼 날짜:** `{last_solved}`\n\n"
+        f"[![Solved.ac 프로필]({badge_url})]({solved_ac_profile})\n\n"
+        f"![잔디밭](./{GRASS_SVG_PATH})\n\n"
+        f"<!-- SOLVED_COUNTS: {serialized} -->\n"
+    )
 
     with open(ROOT_README, "w", encoding="utf-8") as f:
         f.write(content)
@@ -143,7 +221,12 @@ def main() -> None:
     for problem in problems:
         update_tier_readme(problem, today)
 
-    render_root_readme(today)
+    solved_counts = load_solved_counts()
+    added_count = len(problems) if problems else 0
+    solved_counts[today] = max(solved_counts.get(today, 0) + added_count, 1)
+
+    render_grass_svg(solved_counts, today)
+    render_root_readme(solved_counts, today)
 
 
 if __name__ == "__main__":
