@@ -8,3 +8,4 @@
 | 2026-12-11 | [2442](https://www.acmicpc.net/problem/2442) | [별 찍기 － 5](./2442.%20%EB%B3%84%E2%80%85%EC%B0%8D%EA%B8%B0%E2%80%85%EF%BC%8D%E2%80%855) | Bronze III |
 | 2026-12-11 | [2438](https://www.acmicpc.net/problem/2438) | [별 찍기 － 1](./2438.%20%EB%B3%84%E2%80%85%EC%B0%8D%EA%B8%B0%E2%80%85%EF%BC%8D%E2%80%851) | Bronze V |
 | 2026-12-11 | [2443](https://www.acmicpc.net/problem/2443) | [별 찍기 － 6](./2443.%20%EB%B3%84%E2%80%85%EC%B0%8D%EA%B8%B0%E2%80%85%EF%BC%8D%E2%80%856) | Bronze III |
+| 2026-12-12 | [2444](https://www.acmicpc.net/problem/2444) | [별 찍기 － 7](./2444.%20%EB%B3%84%E2%80%85%EC%B0%8D%EA%B8%B0%E2%80%85%EF%BC%8D%E2%80%857) | Bronze III |
