@@ -15,3 +15,4 @@
 | 2026-12-17 | [1009](https://www.acmicpc.net/problem/1009) | [분산처리](./1009.%20%EB%B6%84%EC%82%B0%EC%B2%98%EB%A6%AC) | Bronze II |
 | 2026-12-18 | [1008](https://www.acmicpc.net/problem/1008) | [A／B](./1008.%20A%EF%BC%8FB) | Bronze V |
 | 2026-12-19 | [1085](https://www.acmicpc.net/problem/1085) | [직사각형에서 탈출](./1085.%20%EC%A7%81%EC%82%AC%EA%B0%81%ED%98%95%EC%97%90%EC%84%9C%E2%80%85%ED%83%88%EC%B6%9C) | Bronze III |
+| 2026-12-21 | [1037](https://www.acmicpc.net/problem/1037) | [약수](./1037.%20%EC%95%BD%EC%88%98) | Bronze I |
