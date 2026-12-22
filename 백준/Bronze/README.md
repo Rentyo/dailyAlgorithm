@@ -17,3 +17,4 @@
 | 2026-12-19 | [1085](https://www.acmicpc.net/problem/1085) | [직사각형에서 탈출](./1085.%20%EC%A7%81%EC%82%AC%EA%B0%81%ED%98%95%EC%97%90%EC%84%9C%E2%80%85%ED%83%88%EC%B6%9C) | Bronze III |
 | 2026-12-21 | [1037](https://www.acmicpc.net/problem/1037) | [약수](./1037.%20%EC%95%BD%EC%88%98) | Bronze I |
 | 2026-12-22 | [2557](https://www.acmicpc.net/problem/2557) | [Hello World](./2557.%20Hello%E2%80%85World) | Bronze V |
+| 2026-12-22 | [10869](https://www.acmicpc.net/problem/10869) | [사칙연산](./10869.%20%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0) | Bronze V |
