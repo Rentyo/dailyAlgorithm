@@ -18,3 +18,4 @@
 | 2026-12-21 | [1037](https://www.acmicpc.net/problem/1037) | [약수](./1037.%20%EC%95%BD%EC%88%98) | Bronze I |
 | 2026-12-22 | [2557](https://www.acmicpc.net/problem/2557) | [Hello World](./2557.%20Hello%E2%80%85World) | Bronze V |
 | 2026-12-22 | [10869](https://www.acmicpc.net/problem/10869) | [사칙연산](./10869.%20%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0) | Bronze V |
+| 2026-12-23 | [10998](https://www.acmicpc.net/problem/10998) | [A×B](./10998.%20A%C3%97B) | Bronze V |
