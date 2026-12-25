@@ -22,3 +22,4 @@
 | 2026-12-23 | [1157](https://www.acmicpc.net/problem/1157) | [단어 공부](./1157.%20%EB%8B%A8%EC%96%B4%E2%80%85%EA%B3%B5%EB%B6%80) | Bronze I |
 | 2026-12-24 | [2753](https://www.acmicpc.net/problem/2753) | [윤년](./2753.%20%EC%9C%A4%EB%85%84) | Bronze V |
 | 2026-12-26 | [1075](https://www.acmicpc.net/problem/1075) | [나누기](./1075.%20%EB%82%98%EB%88%84%EA%B8%B0) | Bronze II |
+| 2026-12-26 | [1032](https://www.acmicpc.net/problem/1032) | [명령 프롬프트](./1032.%20%EB%AA%85%EB%A0%B9%E2%80%85%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8) | Bronze I |
