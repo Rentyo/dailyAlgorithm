@@ -7,3 +7,4 @@
 | 2026-12-23 | [1138](https://www.acmicpc.net/problem/1138) | [한 줄로 서기](./1138.%20%ED%95%9C%E2%80%85%EC%A4%84%EB%A1%9C%E2%80%85%EC%84%9C%EA%B8%B0) | Silver II |
 | 2026-12-24 | [1205](https://www.acmicpc.net/problem/1205) | [등수 구하기](./1205.%20%EB%93%B1%EC%88%98%E2%80%85%EA%B5%AC%ED%95%98%EA%B8%B0) | Silver IV |
 | 2026-12-26 | [1244](https://www.acmicpc.net/problem/1244) | [스위치 켜고 끄기](./1244.%20%EC%8A%A4%EC%9C%84%EC%B9%98%E2%80%85%EC%BC%9C%EA%B3%A0%E2%80%85%EB%81%84%EA%B8%B0) | Silver IV |
+| 2026-12-27 | [14235](https://www.acmicpc.net/problem/14235) | [크리스마스 선물](./14235.%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%E2%80%85%EC%84%A0%EB%AC%BC) | Silver III |
