@@ -10,3 +10,4 @@
 | 2026-12-27 | [14235](https://www.acmicpc.net/problem/14235) | [크리스마스 선물](./14235.%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%E2%80%85%EC%84%A0%EB%AC%BC) | Silver III |
 | 2026-12-28 | [1260](https://www.acmicpc.net/problem/1260) | [DFS와 BFS](./1260.%20DFS%EC%99%80%E2%80%85BFS) | Silver II |
 | 2026-12-28 | [10844](https://www.acmicpc.net/problem/10844) | [쉬운 계단 수](./10844.%20%EC%89%AC%EC%9A%B4%E2%80%85%EA%B3%84%EB%8B%A8%E2%80%85%EC%88%98) | Silver I |
+| 2026-12-30 | [14222](https://www.acmicpc.net/problem/14222) | [배열과 연산](./14222.%20%EB%B0%B0%EC%97%B4%EA%B3%BC%E2%80%85%EC%97%B0%EC%82%B0) | Silver I |
