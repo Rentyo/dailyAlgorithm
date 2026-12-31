@@ -24,3 +24,4 @@
 | 2026-12-26 | [1075](https://www.acmicpc.net/problem/1075) | [나누기](./1075.%20%EB%82%98%EB%88%84%EA%B8%B0) | Bronze II |
 | 2026-12-26 | [1032](https://www.acmicpc.net/problem/1032) | [명령 프롬프트](./1032.%20%EB%AA%85%EB%A0%B9%E2%80%85%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8) | Bronze I |
 | 2026-12-30 | [10926](https://www.acmicpc.net/problem/10926) | [？？！](./10926.%20%EF%BC%9F%EF%BC%9F%EF%BC%81) | Bronze V |
+| 2026-12-31 | [18108](https://www.acmicpc.net/problem/18108) | [1998년생인 내가 태국에서는 2541년생？！](./18108.%201998%EB%85%84%EC%83%9D%EC%9D%B8%E2%80%85%EB%82%B4%EA%B0%80%E2%80%85%ED%83%9C%EA%B5%AD%EC%97%90%EC%84%9C%EB%8A%94%E2%80%852541%EB%85%84%EC%83%9D%EF%BC%9F%EF%BC%81) | Bronze V |
