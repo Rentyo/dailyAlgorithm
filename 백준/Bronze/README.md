@@ -26,3 +26,4 @@
 | 2026-12-30 | [10926](https://www.acmicpc.net/problem/10926) | [？？！](./10926.%20%EF%BC%9F%EF%BC%9F%EF%BC%81) | Bronze V |
 | 2026-12-31 | [18108](https://www.acmicpc.net/problem/18108) | [1998년생인 내가 태국에서는 2541년생？！](./18108.%201998%EB%85%84%EC%83%9D%EC%9D%B8%E2%80%85%EB%82%B4%EA%B0%80%E2%80%85%ED%83%9C%EA%B5%AD%EC%97%90%EC%84%9C%EB%8A%94%E2%80%852541%EB%85%84%EC%83%9D%EF%BC%9F%EF%BC%81) | Bronze V |
 | 2026-12-31 | [2588](https://www.acmicpc.net/problem/2588) | [곱셈](./2588.%20%EA%B3%B1%EC%85%88) | Bronze III |
+| 2027-01-01 | [11382](https://www.acmicpc.net/problem/11382) | [꼬마 정민](./11382.%20%EA%BC%AC%EB%A7%88%E2%80%85%EC%A0%95%EB%AF%BC) | Bronze V |
